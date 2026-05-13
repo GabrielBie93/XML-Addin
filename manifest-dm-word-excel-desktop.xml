@@ -1,0 +1,1121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+	<Id>1bec3683-e487-4f09-860c-5d7b6baadd51</Id>
+	<Version>26.04.29.2135</Version>
+	<ProviderName>Lucanet</ProviderName>
+	<DefaultLocale>en-us</DefaultLocale>
+	<DisplayName DefaultValue="Disclosure Management Content"/>
+	<Description DefaultValue="Disclosure Management Content functions"/>
+	<IconUrl DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/Logo-32.png"/>
+	<HighResolutionIconUrl DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/Logo-64.png"/>
+	<SupportUrl DefaultValue="https://support.lucanet.com/en/documentation/disclosure-management.html"/>
+	<AppDomains>
+		<AppDomain>https://static.platform.lucanet.cloud</AppDomain>
+	</AppDomains>
+	<Hosts>
+		<Host Name="Document"/>
+		<Host Name="Workbook"/>
+	</Hosts>
+	<Requirements>
+		<Sets DefaultMinVersion="1.1">
+			<Set Name="SharedRuntime" MinVersion="1.1"/>
+			<Set Name="RibbonApi" MinVersion="1.1"/>
+			<Set Name="DialogApi" MinVersion="1.1"/>
+		</Sets>
+	</Requirements>
+	<DefaultSettings>
+		<SourceLocation DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane"/>
+	</DefaultSettings>
+	<Permissions>ReadWriteDocument</Permissions>
+	<VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+		<Hosts>
+			<Host xsi:type="Document">
+				<Runtimes>
+					<Runtime resid="sn.sharedRuntime.url" lifetime="long"/>
+				</Runtimes>
+				<DesktopFormFactor>
+					<GetStarted>
+						<Title resid="sn.getStarted.title"/>
+						<Description resid="sn.getStarted.description"/>
+						<LearnMoreUrl resid="sn.getStarted.learnMore.url"/>
+					</GetStarted>
+					<FunctionFile resid="sn.sharedRuntime.url"/>
+					<ExtensionPoint xsi:type="PrimaryCommandSurface">
+						<CustomTab id="sn.tab.content">
+							<Group id="sn.group.server.content">
+								<Label resid="sn.group.server.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.word.checkIn.content">
+									<Label resid="sn.btn.checkIn.label"/>
+									<Supertip>
+										<Title resid="sn.btn.checkIn.label"/>
+										<Description resid="sn.btn.checkIn.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="CheckIn.16x16"/>
+										<bt:Image size="20" resid="CheckIn.20x20"/>
+										<bt:Image size="32" resid="CheckIn.32x32"/>
+										<bt:Image size="80" resid="CheckIn.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.checkIn</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.checkin.word.url"/>
+										<Title resid="sn.btn.checkIn.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.update.content">
+									<Label resid="sn.btn.update.label"/>
+									<Supertip>
+										<Title resid="sn.btn.update.label"/>
+										<Description resid="sn.btn.update.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="Update.16x16"/>
+										<bt:Image size="20" resid="Update.20x20"/>
+										<bt:Image size="32" resid="Update.32x32"/>
+										<bt:Image size="80" resid="Update.80x80"/>
+									</Icon>
+									<Action xsi:type="ExecuteFunction">
+										<FunctionName>reloadDocument</FunctionName>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.lucanet.content">
+								<Label resid="sn.group.lucanet.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Help.16x16"/>
+									<bt:Image size="32" resid="Help.32x32"/>
+									<bt:Image size="80" resid="Help.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.help.content">
+									<Label resid="sn.btn.help.label"/>
+									<Supertip>
+										<Title resid="sn.btn.help.label"/>
+										<Description resid="sn.btn.help.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="Help.16x16"/>
+										<bt:Image size="20" resid="Help.20x20"/>
+										<bt:Image size="32" resid="Help.32x32"/>
+										<bt:Image size="80" resid="Help.80x80"/>
+									</Icon>
+									<Action xsi:type="ExecuteFunction">
+										<FunctionName>showHelp</FunctionName>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.highlight">
+								<Label resid="sn.group.highlight.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Menu" id="sn.menu.highlight.set">
+									<Label resid="sn.menu.highlight.set.label"/>
+									<Supertip>
+										<Title resid="sn.menu.highlight.set.label"/>
+										<Description resid="sn.menu.markTables.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="HighlightSet.16x16"/>
+										<bt:Image size="20" resid="HighlightSet.20x20"/>
+										<bt:Image size="32" resid="HighlightSet.32x32"/>
+										<bt:Image size="80" resid="HighlightSet.80x80"/>
+									</Icon>
+									<Items>
+										<Item id="sn.btn.highlight.dmTables.add">
+											<Label resid="sn.btn.markTablesSN.label"/>
+											<Supertip>
+												<Title resid="sn.btn.markTablesSN.label"/>
+												<Description resid="sn.btn.markTablesSN.tooltip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="HighlightDmTable.16x16"/>
+												<bt:Image size="20" resid="HighlightDmTable.20x20"/>
+												<bt:Image size="32" resid="HighlightDmTable.32x32"/>
+												<bt:Image size="80" resid="HighlightDmTable.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightTables</FunctionName>
+											</Action>
+										</Item>
+										<Item id="sn.btn.highlight.nonDmTables.add">
+											<Label resid="sn.btn.markTablesCustom.label"/>
+											<Supertip>
+												<Title resid="sn.btn.markTablesCustom.label"/>
+												<Description resid="sn.btn.markTablesCustom.tooltip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="HighlightNonDmTable.16x16"/>
+												<bt:Image size="20" resid="HighlightNonDmTable.20x20"/>
+												<bt:Image size="32" resid="HighlightNonDmTable.32x32"/>
+												<bt:Image size="80" resid="HighlightNonDmTable.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightTables</FunctionName>
+											</Action>
+										</Item>
+										<Item id="sn.btn.highlight.documentVariables.add">
+											<Label resid="sn.btn.documentVariables.label"/>
+											<Supertip>
+												<Title resid="sn.btn.documentVariables.label"/>
+												<Description resid="sn.hlDocVarsAdd.tip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="DocumentVariable.16x16"/>
+												<bt:Image size="20" resid="DocumentVariable.20x20"/>
+												<bt:Image size="32" resid="DocumentVariable.32x32"/>
+												<bt:Image size="80" resid="DocumentVariable.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightInlineVariables</FunctionName>
+											</Action>
+										</Item>
+										<Item id="sn.btn.highlight.textValues.add">
+											<Label resid="sn.btn.textValues.label"/>
+											<Supertip>
+												<Title resid="sn.btn.textValues.label"/>
+												<Description resid="sn.hlTxtValsAdd.tip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="HighlightTextValue.16x16"/>
+												<bt:Image size="20" resid="HighlightTextValue.20x20"/>
+												<bt:Image size="32" resid="HighlightTextValue.32x32"/>
+												<bt:Image size="80" resid="HighlightTextValue.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightInlineVariables</FunctionName>
+											</Action>
+										</Item>
+									</Items>
+								</Control>
+								<Control xsi:type="Menu" id="sn.menu.highlight.remove">
+									<Label resid="sn.menu.highlight.remove.label"/>
+									<Supertip>
+										<Title resid="sn.menu.highlight.remove.label"/>
+										<Description resid="sn.menu.markTables.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="HighlightRemove.16x16"/>
+										<bt:Image size="20" resid="HighlightRemove.20x20"/>
+										<bt:Image size="32" resid="HighlightRemove.32x32"/>
+										<bt:Image size="80" resid="HighlightRemove.80x80"/>
+									</Icon>
+									<Items>
+										<Item id="sn.btn.highlight.dmTables.remove">
+											<Label resid="sn.btn.markTablesSN.label"/>
+											<Supertip>
+												<Title resid="sn.btn.markTablesSN.label"/>
+												<Description resid="sn.btn.markTablesSN.tooltip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="HighlightDmTable.16x16"/>
+												<bt:Image size="20" resid="HighlightDmTable.20x20"/>
+												<bt:Image size="32" resid="HighlightDmTable.32x32"/>
+												<bt:Image size="80" resid="HighlightDmTable.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightTables</FunctionName>
+											</Action>
+										</Item>
+										<Item id="sn.btn.highlight.nonDmTables.remove">
+											<Label resid="sn.btn.markTablesCustom.label"/>
+											<Supertip>
+												<Title resid="sn.btn.markTablesCustom.label"/>
+												<Description resid="sn.btn.markTablesCustom.tooltip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="HighlightNonDmTable.16x16"/>
+												<bt:Image size="20" resid="HighlightNonDmTable.20x20"/>
+												<bt:Image size="32" resid="HighlightNonDmTable.32x32"/>
+												<bt:Image size="80" resid="HighlightNonDmTable.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightTables</FunctionName>
+											</Action>
+										</Item>
+										<Item id="sn.btn.highlight.documentVariables.remove">
+											<Label resid="sn.btn.documentVariables.label"/>
+											<Supertip>
+												<Title resid="sn.btn.documentVariables.label"/>
+												<Description resid="sn.hlDocVarsRm.tip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="DocumentVariable.16x16"/>
+												<bt:Image size="20" resid="DocumentVariable.20x20"/>
+												<bt:Image size="32" resid="DocumentVariable.32x32"/>
+												<bt:Image size="80" resid="DocumentVariable.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightInlineVariables</FunctionName>
+											</Action>
+										</Item>
+										<Item id="sn.btn.highlight.textValues.remove">
+											<Label resid="sn.btn.textValues.label"/>
+											<Supertip>
+												<Title resid="sn.btn.textValues.label"/>
+												<Description resid="sn.hlTxtValsRm.tip"/>
+											</Supertip>
+											<Icon>
+												<bt:Image size="16" resid="HighlightTextValue.16x16"/>
+												<bt:Image size="20" resid="HighlightTextValue.20x20"/>
+												<bt:Image size="32" resid="HighlightTextValue.32x32"/>
+												<bt:Image size="80" resid="HighlightTextValue.80x80"/>
+											</Icon>
+											<Action xsi:type="ExecuteFunction">
+												<FunctionName>handleHighlightInlineVariables</FunctionName>
+											</Action>
+										</Item>
+									<Item id="sn.btn.rmCouplerHL">
+										<Label resid="sn.btn.rmCouplerHL.label"/>
+										<Supertip>
+											<Title resid="sn.btn.rmCouplerHL.label"/>
+											<Description resid="sn.btn.rmCouplerHL.tip"/>
+										</Supertip>
+										<Icon>
+											<bt:Image size="16" resid="SpaceHighlight.16x16"/>
+											<bt:Image size="20" resid="SpaceHighlight.20x20"/>
+												<bt:Image size="32" resid="SpaceHighlight.32x32"/>
+											<bt:Image size="80" resid="SpaceHighlight.80x80"/>
+										</Icon>
+										<Action xsi:type="ExecuteFunction">
+											<FunctionName>removeCouplerHighlights</FunctionName>
+										</Action>
+									</Item>
+									<Item id="sn.btn.rmDataChangeHL">
+										<Label resid="sn.btn.rmDataChangeHL.label"/>
+										<Supertip>
+											<Title resid="sn.btn.rmDataChangeHL.label"/>
+											<Description resid="sn.btn.rmDataChangeHL.tip"/>
+										</Supertip>
+										<Icon>
+											<bt:Image size="16" resid="HighlightSet.16x16"/>
+											<bt:Image size="20" resid="HighlightSet.20x20"/>
+											<bt:Image size="32" resid="HighlightSet.32x32"/>
+											<bt:Image size="80" resid="HighlightSet.80x80"/>
+										</Icon>
+										<Action xsi:type="ExecuteFunction">
+											<FunctionName>removeDataChangeHighlights</FunctionName>
+										</Action>
+									</Item>
+								</Items>
+								</Control>
+							</Group>
+							<Group id="sn.group.link">
+								<Label resid="sn.group.link.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.insertTable">
+									<Label resid="sn.btn.insertTable.label"/>
+									<Supertip>
+										<Title resid="sn.btn.insertTable.label"/>
+										<Description resid="sn.btn.insertTable.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="Table.16x16"/>
+										<bt:Image size="20" resid="Table.20x20"/>
+										<bt:Image size="32" resid="Table.32x32"/>
+										<bt:Image size="80" resid="Table.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.insertTable</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.insertTable.url"/>
+										<Title resid="sn.btn.insertTable.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.insertTextValue">
+									<Label resid="sn.btn.insertTextValue.label"/>
+									<Supertip>
+										<Title resid="sn.btn.insertTextValue.label"/>
+										<Description resid="sn.btn.insertTextValue.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="TextValue.16x16"/>
+										<bt:Image size="20" resid="TextValue.20x20"/>
+										<bt:Image size="32" resid="TextValue.32x32"/>
+										<bt:Image size="80" resid="TextValue.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.insertTextValue</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.insertTextValue.url"/>
+										<Title resid="sn.btn.insertTextValue.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.documentVariables.content">
+									<Label resid="sn.btn.documentVariables.label"/>
+									<Supertip>
+										<Title resid="sn.btn.documentVariables.label"/>
+										<Description resid="sn.btn.documentVariables.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="EventReport.16x16"/>
+										<bt:Image size="20" resid="EventReport.20x20"/>
+										<bt:Image size="32" resid="EventReport.32x32"/>
+										<bt:Image size="80" resid="EventReport.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.documentVariables</TaskpaneId>
+										<SourceLocation resid="sn.tp.docVars.url"/>
+										<Title resid="sn.btn.documentVariables.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.insertLayouts">
+									<Label resid="sn.btn.insertLayouts.label"/>
+									<Supertip>
+										<Title resid="sn.btn.insertLayouts.label"/>
+										<Description resid="sn.btn.insertLayouts.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="LayoutAction.16x16"/>
+										<bt:Image size="20" resid="LayoutAction.20x20"/>
+										<bt:Image size="32" resid="LayoutAction.32x32"/>
+										<bt:Image size="80" resid="LayoutAction.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.insertLayouts</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.insertLayouts.url"/>
+										<Title resid="sn.btn.insertLayouts.label"/>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.file">
+								<Label resid="sn.group.file.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.messages.content">
+									<Label resid="sn.btn.messages.label"/>
+									<Supertip>
+										<Title resid="sn.btn.messages.label"/>
+										<Description resid="sn.btn.messages.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="EventReport.16x16"/>
+										<bt:Image size="20" resid="EventReport.20x20"/>
+										<bt:Image size="32" resid="EventReport.32x32"/>
+										<bt:Image size="80" resid="EventReport.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.messages</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.messages.url"/>
+										<Title resid="sn.btn.messages.label"/>
+									</Action>
+								</Control>
+							</Group>
+							<Label resid="sn.tab.content.label"/>
+						</CustomTab>
+					</ExtensionPoint>
+				</DesktopFormFactor>
+			</Host>
+			<Host xsi:type="Workbook">
+				<Runtimes>
+					<Runtime resid="sn.sharedRuntime.url" lifetime="long"/>
+				</Runtimes>
+				<DesktopFormFactor>
+					<GetStarted>
+						<Title resid="sn.getStarted.title"/>
+						<Description resid="sn.getStarted.description"/>
+						<LearnMoreUrl resid="sn.getStarted.learnMore.url"/>
+					</GetStarted>
+					<FunctionFile resid="sn.sharedRuntime.url"/>
+					<ExtensionPoint xsi:type="PrimaryCommandSurface">
+						<CustomTab id="sn.tab.dmExcel">
+							<Group id="sn.group.dmExcel.server">
+								<Label resid="sn.group.server.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.excel.publish">
+									<Label resid="sn.btn.publish.label"/>
+									<Supertip>
+										<Title resid="sn.btn.publish.label"/>
+										<Description resid="sn.btn.publish.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="CheckIn.16x16"/>
+										<bt:Image size="20" resid="CheckIn.20x20"/>
+										<bt:Image size="32" resid="CheckIn.32x32"/>
+										<bt:Image size="80" resid="CheckIn.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.excel.publish</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.checkin.excel.url"/>
+										<Title resid="sn.btn.publish.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.excel.update">
+									<Label resid="sn.btn.update.label"/>
+									<Supertip>
+										<Title resid="sn.btn.update.label"/>
+										<Description resid="sn.btn.update.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="Update.16x16"/>
+										<bt:Image size="20" resid="Update.20x20"/>
+										<bt:Image size="32" resid="Update.32x32"/>
+										<bt:Image size="80" resid="Update.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.excel.update</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.update.url"/>
+										<Title resid="sn.btn.update.label"/>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.dmExel.insert">
+								<Label resid="sn.group.file.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.messages.excel">
+									<Label resid="sn.btn.messages.label"/>
+									<Supertip>
+										<Title resid="sn.btn.messages.label"/>
+										<Description resid="sn.btn.messages.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="EventReport.16x16"/>
+										<bt:Image size="20" resid="EventReport.20x20"/>
+										<bt:Image size="32" resid="EventReport.32x32"/>
+										<bt:Image size="80" resid="EventReport.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.messages</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.messages.url"/>
+										<Title resid="sn.btn.messages.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.markArea">
+									<Label resid="sn.btn.markArea.label"/>
+									<Supertip>
+										<Title resid="sn.btn.markArea.label"/>
+										<Description resid="sn.btn.markArea.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="LayoutAction.16x16"/>
+										<bt:Image size="20" resid="LayoutAction.20x20"/>
+										<bt:Image size="32" resid="LayoutAction.32x32"/>
+										<bt:Image size="80" resid="LayoutAction.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.markArea</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.markArea.url"/>
+										<Title resid="sn.btn.markArea.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.documentVariables.excel">
+									<Label resid="sn.btn.documentVariables.label"/>
+									<Supertip>
+										<Title resid="sn.btn.documentVariables.label"/>
+										<Description resid="sn.btn.documentVariables.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="EventReport.16x16"/>
+										<bt:Image size="20" resid="EventReport.20x20"/>
+										<bt:Image size="32" resid="EventReport.32x32"/>
+										<bt:Image size="80" resid="EventReport.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.documentVariables</TaskpaneId>
+										<SourceLocation resid="sn.tp.docVars.url"/>
+										<Title resid="sn.btn.documentVariables.label"/>
+									</Action>
+								</Control>
+								<Control xsi:type="Button" id="sn.btn.programmingAssistant">
+									<Label resid="sn.progAssist.label"/>
+									<Supertip>
+										<Title resid="sn.progAssist.label"/>
+										<Description resid="sn.btn.progAssistant.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="DocumentVariable.16x16"/>
+										<bt:Image size="20" resid="DocumentVariable.20x20"/>
+										<bt:Image size="32" resid="DocumentVariable.32x32"/>
+										<bt:Image size="80" resid="DocumentVariable.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.programmingAssistant</TaskpaneId>
+										<SourceLocation resid="sn.tp.progAssist.url"/>
+										<Title resid="sn.progAssist.label"/>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.layout">
+								<Label resid="sn.group.layout.label"/>
+								<Icon>
+									<bt:Image size="16" resid="LayoutAction.16x16"/>
+									<bt:Image size="32" resid="LayoutAction.32x32"/>
+									<bt:Image size="80" resid="LayoutAction.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.addAreaHighlights">
+									<Label resid="sn.btn.addAreaHighlights.label"/>
+									<Supertip>
+										<Title resid="sn.btn.addAreaHighlights.label"/>
+										<Description resid="sn.btn.addAreaHighlights.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="LayoutAction.16x16"/>
+										<bt:Image size="20" resid="LayoutAction.20x20"/>
+										<bt:Image size="32" resid="LayoutAction.32x32"/>
+										<bt:Image size="80" resid="LayoutAction.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.areaHighlights</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.areaHighlights.url"/>
+										<Title resid="sn.btn.addAreaHighlights.label"/>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.settings">
+								<Label resid="sn.group.settings.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Icon.16x16"/>
+									<bt:Image size="32" resid="Icon.32x32"/>
+									<bt:Image size="80" resid="Icon.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.advancedSettings">
+									<Label resid="sn.btn.advancedSettings.label"/>
+									<Supertip>
+										<Title resid="sn.btn.advancedSettings.label"/>
+										<Description resid="sn.btn.advancedSettings.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="EventReport.16x16"/>
+										<bt:Image size="20" resid="EventReport.20x20"/>
+										<bt:Image size="32" resid="EventReport.32x32"/>
+										<bt:Image size="80" resid="EventReport.80x80"/>
+									</Icon>
+									<Action xsi:type="ShowTaskpane">
+										<TaskpaneId>sn.taskpane.advancedSettings</TaskpaneId>
+										<SourceLocation resid="sn.taskpane.advancedSettings.url"/>
+										<Title resid="sn.btn.advancedSettings.label"/>
+									</Action>
+								</Control>
+							</Group>
+							<Group id="sn.group.help">
+								<Label resid="sn.btn.help.label"/>
+								<Icon>
+									<bt:Image size="16" resid="Help.16x16"/>
+									<bt:Image size="32" resid="Help.32x32"/>
+									<bt:Image size="80" resid="Help.80x80"/>
+								</Icon>
+								<Control xsi:type="Button" id="sn.btn.help.excel">
+									<Label resid="sn.btn.help.label"/>
+									<Supertip>
+										<Title resid="sn.btn.help.label"/>
+										<Description resid="sn.btn.help.tooltip"/>
+									</Supertip>
+									<Icon>
+										<bt:Image size="16" resid="Help.16x16"/>
+										<bt:Image size="20" resid="Help.20x20"/>
+										<bt:Image size="32" resid="Help.32x32"/>
+										<bt:Image size="80" resid="Help.80x80"/>
+									</Icon>
+									<Action xsi:type="ExecuteFunction">
+										<FunctionName>showHelp</FunctionName>
+									</Action>
+								</Control>
+							</Group>
+							<Label resid="sn.tab.smartNotes.label"/>
+						</CustomTab>
+					</ExtensionPoint>
+				</DesktopFormFactor>
+			</Host>
+		</Hosts>
+		<Resources>
+			<bt:Images>
+				<bt:Image id="Table.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/table/16.png"/>
+				<bt:Image id="Table.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/table/20.png"/>
+				<bt:Image id="Table.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/table/32.png"/>
+				<bt:Image id="Table.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/table/80.png"/>
+				<bt:Image id="TextValue.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/text-value/16.png"/>
+				<bt:Image id="TextValue.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/text-value/20.png"/>
+				<bt:Image id="TextValue.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/text-value/32.png"/>
+				<bt:Image id="TextValue.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/text-value/80.png"/>
+				<bt:Image id="CheckIn.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/check-in/16.png"/>
+				<bt:Image id="CheckIn.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/check-in/20.png"/>
+				<bt:Image id="CheckIn.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/check-in/32.png"/>
+				<bt:Image id="CheckIn.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/check-in/80.png"/>
+				<bt:Image id="Icon.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/Logo-16.png"/>
+				<bt:Image id="Icon.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/Logo-32.png"/>
+				<bt:Image id="Icon.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/Logo-80.png"/>
+				<bt:Image id="DocumentVariable.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/document-variable/16.png"/>
+				<bt:Image id="DocumentVariable.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/document-variable/20.png"/>
+				<bt:Image id="DocumentVariable.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/document-variable/32.png"/>
+				<bt:Image id="DocumentVariable.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/document-variable/80.png"/>
+				<bt:Image id="Update.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/update/16.png"/>
+				<bt:Image id="Update.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/update/20.png"/>
+				<bt:Image id="Update.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/update/32.png"/>
+				<bt:Image id="Update.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/update/80.png"/>
+				<bt:Image id="TableColumnSelect.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/TableColumnSelect-16.png"/>
+				<bt:Image id="TableColumnSelect.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/TableColumnSelect-32.png"/>
+				<bt:Image id="TableColumnSelect.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/TableColumnSelect-80.png"/>
+				<bt:Image id="LayoutAction.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/layout-action/16.png"/>
+				<bt:Image id="LayoutAction.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/layout-action/20.png"/>
+				<bt:Image id="LayoutAction.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/layout-action/32.png"/>
+				<bt:Image id="LayoutAction.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/layout-action/80.png"/>
+				<bt:Image id="HighlightSet.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-set/16.png"/>
+				<bt:Image id="HighlightSet.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-set/20.png"/>
+				<bt:Image id="HighlightSet.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-set/32.png"/>
+				<bt:Image id="HighlightSet.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-set/80.png"/>
+				<bt:Image id="HighlightRemove.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-remove/16.png"/>
+				<bt:Image id="HighlightRemove.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-remove/20.png"/>
+				<bt:Image id="HighlightRemove.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-remove/32.png"/>
+				<bt:Image id="HighlightRemove.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-remove/80.png"/>
+				<bt:Image id="HighlightDmTable.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-dm-table/16.png"/>
+				<bt:Image id="HighlightDmTable.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-dm-table/20.png"/>
+				<bt:Image id="HighlightDmTable.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-dm-table/32.png"/>
+				<bt:Image id="HighlightDmTable.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-dm-table/32.png"/>
+				<bt:Image id="HighlightNonDmTable.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-non-dm-table/16.png"/>
+				<bt:Image id="HighlightNonDmTable.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-non-dm-table/20.png"/>
+				<bt:Image id="HighlightNonDmTable.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-non-dm-table/32.png"/>
+				<bt:Image id="HighlightNonDmTable.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-non-dm-table/32.png"/>
+				<bt:Image id="HighlightTextValue.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-text-value/16.png"/>
+				<bt:Image id="HighlightTextValue.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-text-value/20.png"/>
+				<bt:Image id="HighlightTextValue.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-text-value/32.png"/>
+				<bt:Image id="HighlightTextValue.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/highlight-text-value/32.png"/>
+				<bt:Image id="SpaceHighlight.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/space-highlight/16.png"/>
+				<bt:Image id="SpaceHighlight.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/space-highlight/20.png"/>
+				<bt:Image id="SpaceHighlight.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/space-highlight/32.png"/>
+				<bt:Image id="SpaceHighlight.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/space-highlight/32.png"/>
+				<bt:Image id="EventReport.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/event-report/16.png"/>
+				<bt:Image id="EventReport.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/event-report/20.png"/>
+				<bt:Image id="EventReport.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/event-report/32.png"/>
+				<bt:Image id="EventReport.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/event-report/80.png"/>
+				<bt:Image id="Help.16x16" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/help/16.png"/>
+				<bt:Image id="Help.20x20" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/help/20.png"/>
+				<bt:Image id="Help.32x32" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/help/32.png"/>
+				<bt:Image id="Help.80x80" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/assets/manifest-icons/help/80.png"/>
+			</bt:Images>
+			<bt:Urls>
+				<bt:Url id="sn.getStarted.learnMore.url" DefaultValue="https://go.microsoft.com/fwlink/?LinkId=276812"/>
+				<bt:Url id="sn.sharedRuntime.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane"/>
+				<!-- Common Taskpane URLs -->
+				<bt:Url id="sn.taskpane.messages.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/messages"/>
+				<bt:Url id="sn.tp.docVars.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/insert_variable"/>
+				<!-- Word Taskpane URLs -->
+				<bt:Url id="sn.taskpane.checkin.word.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/checkin/word"/>
+				<bt:Url id="sn.taskpane.insertTable.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/insert_table"/>
+				<bt:Url id="sn.taskpane.insertTextValue.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/insert_text_value"/>
+				<bt:Url id="sn.taskpane.insertLayouts.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/update_table_layouts"/>
+				<!-- Excel Taskpane URLs -->
+				<bt:Url id="sn.taskpane.checkin.excel.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/checkin/excel"/>
+				<bt:Url id="sn.taskpane.markArea.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/mark-area"/>
+				<bt:Url id="sn.tp.progAssist.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/programming-assistant"/>
+				<bt:Url id="sn.taskpane.areaHighlights.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/area-highlights"/>
+				<bt:Url id="sn.taskpane.advancedSettings.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/excel_advanced_settings"/>
+				<bt:Url id="sn.taskpane.update.url" DefaultValue="https://static.platform.lucanet.cloud/static/dm/addin/taskpane/update-dev-taskpane"/>
+			</bt:Urls>
+			<bt:ShortStrings>
+				<bt:String id="sn.getStarted.title" DefaultValue="Get started with your Disclosure Management add-in!">
+					<bt:Override Locale="de-de" Value="Starten Sie mit Ihrem Disclosure Management Ribbon!"/>
+					<bt:Override Locale="en-us" Value="Get started with your Disclosure Management ribbon!"/>
+					<bt:Override Locale="es-es" Value="¡Comience con su cinta de gestión de divulgaciones!"/>
+					<bt:Override Locale="fr-fr" Value="Commencez avec votre ruban de gestion des divulgations !"/>
+					<bt:Override Locale="nl-nl" Value="Begin met uw Disclosure Management-lint!"/>
+					<bt:Override Locale="ru-ru" Value="Начните с вашей ленты управления раскрытием информации!"/>
+					<bt:Override Locale="zh-cn" Value="开始使用您的披露管理功能区！"/>
+				</bt:String>
+				<bt:String id="sn.tab.smartNotes.label" DefaultValue="Disclosure Management"/>
+				<bt:String id="sn.tab.content.label" DefaultValue="DM-Content"/>
+				<bt:String id="sn.tab.layout.label" DefaultValue="DM-Layout"/>
+				<bt:String id="sn.tab.finalize.label" DefaultValue="DM-Finalize"/>
+				<bt:String id="sn.group.highlight.label" DefaultValue="Highlight"/>
+				<bt:String id="sn.menu.highlight.set.label" DefaultValue="Set"/>
+				<bt:String id="sn.menu.highlight.remove.label" DefaultValue="Remove"/>
+				<bt:String id="sn.group.lucanet.label" DefaultValue="Lucanet"/>
+				<bt:String id="sn.group.server.label" DefaultValue="Server">
+					<bt:Override Locale="de-de" Value="Server"/>
+					<bt:Override Locale="en-us" Value="Server"/>
+					<bt:Override Locale="es-es" Value="Servidor"/>
+					<bt:Override Locale="fr-fr" Value="Serveur"/>
+					<bt:Override Locale="nl-nl" Value="Server"/>
+					<bt:Override Locale="ru-ru" Value="Сервер"/>
+					<bt:Override Locale="zh-cn" Value="服务器"/>
+				</bt:String>
+				<bt:String id="sn.btn.checkIn.label" DefaultValue="Check in">
+					<bt:Override Locale="de-de" Value="Einchecken"/>
+					<bt:Override Locale="en-us" Value="Check in"/>
+					<bt:Override Locale="es-es" Value="Registrar"/>
+					<bt:Override Locale="fr-fr" Value="Enregistrer"/>
+					<bt:Override Locale="nl-nl" Value="Inchecken"/>
+					<bt:Override Locale="ru-ru" Value="Регистрация"/>
+					<bt:Override Locale="zh-cn" Value="登记"/>
+				</bt:String>
+				<bt:String id="sn.btn.update.label" DefaultValue="Update">
+					<bt:Override Locale="de-de" Value="Aktualisieren"/>
+					<bt:Override Locale="en-us" Value="Update"/>
+					<bt:Override Locale="es-es" Value="Actualizar"/>
+					<bt:Override Locale="fr-fr" Value="Actualiser"/>
+					<bt:Override Locale="nl-nl" Value="Actualiseren"/>
+					<bt:Override Locale="ru-ru" Value="Обновить"/>
+					<bt:Override Locale="zh-cn" Value="更新"/>
+				</bt:String>
+			<bt:String id="sn.btn.rmCouplerHL.label" DefaultValue="Remove Coupler Highlights">
+				<bt:Override Locale="de-de" Value="Koppelungshervorhebungen entfernen"/>
+				<bt:Override Locale="en-us" Value="Remove Coupler Highlights"/>
+			</bt:String>
+			<bt:String id="sn.btn.rmDataChangeHL.label" DefaultValue="Remove Data-Change Highlights">
+				<bt:Override Locale="de-de" Value="Datenänderungshervorhebungen entfernen"/>
+				<bt:Override Locale="en-us" Value="Remove Data-Change Highlights"/>
+			</bt:String>
+				<bt:String id="sn.btn.publish.label" DefaultValue="Publish">
+					<bt:Override Locale="de-de" Value="Veröffentlichen"/>
+					<bt:Override Locale="en-us" Value="Publish"/>
+					<bt:Override Locale="es-es" Value="Publicar"/>
+					<bt:Override Locale="fr-fr" Value="Publier"/>
+					<bt:Override Locale="nl-nl" Value="Publiceren"/>
+					<bt:Override Locale="ru-ru" Value="Опубликовать"/>
+					<bt:Override Locale="zh-cn" Value="发布"/>
+				</bt:String>
+				<bt:String id="sn.group.file.label" DefaultValue="File">
+					<bt:Override Locale="de-de" Value="Datei"/>
+					<bt:Override Locale="en-us" Value="File"/>
+					<bt:Override Locale="es-es" Value="Archivo"/>
+					<bt:Override Locale="fr-fr" Value="Fichier"/>
+					<bt:Override Locale="nl-nl" Value="Bestand"/>
+					<bt:Override Locale="ru-ru" Value="Файл"/>
+					<bt:Override Locale="zh-cn" Value="文件"/>
+				</bt:String>
+				<bt:String id="sn.btn.messages.label" DefaultValue="Event reports">
+					<bt:Override Locale="de-de" Value="Ereignisberichte"/>
+					<bt:Override Locale="en-us" Value="Event reports"/>
+					<bt:Override Locale="es-es" Value="Informes de eventos"/>
+					<bt:Override Locale="fr-fr" Value="Rapports d'événements"/>
+					<bt:Override Locale="nl-nl" Value="Gebeurtenisrapporten"/>
+					<bt:Override Locale="ru-ru" Value="Отчеты о событиях"/>
+					<bt:Override Locale="zh-cn" Value="事件报告"/>
+				</bt:String>
+				<bt:String id="sn.group.link.label" DefaultValue="Integration">
+					<bt:Override Locale="de-de" Value="Verknüpfung"/>
+					<bt:Override Locale="en-us" Value="Integration"/>
+					<bt:Override Locale="es-es" Value="Integración"/>
+					<bt:Override Locale="fr-fr" Value="Intégration"/>
+					<bt:Override Locale="nl-nl" Value="Integratie"/>
+					<bt:Override Locale="ru-ru" Value="Интеграция"/>
+					<bt:Override Locale="zh-cn" Value="集成"/>
+				</bt:String>
+				<bt:String id="sn.btn.insertLayouts.label" DefaultValue="Assign Layout Actions">
+					<bt:Override Locale="de-de" Value="Layout Actions zuweisen"/>
+					<bt:Override Locale="en-us" Value="Assign Layout Actions"/>
+					<bt:Override Locale="es-es" Value="Asignar acciones de diseño"/>
+					<bt:Override Locale="fr-fr" Value="Attribuer des actions de mise en page"/>
+					<bt:Override Locale="nl-nl" Value="Lay-outacties toewijzen"/>
+					<bt:Override Locale="ru-ru" Value="Назначить действия макета"/>
+					<bt:Override Locale="zh-cn" Value="分配布局操作"/>
+				</bt:String>
+				<bt:String id="sn.btn.insertTable.label" DefaultValue="Insert table/chart">
+					<bt:Override Locale="de-de" Value="Tabelle/Diagramm einfügen"/>
+					<bt:Override Locale="en-us" Value="Insert table/chart"/>
+					<bt:Override Locale="es-es" Value="Insertar tabla/gráfico"/>
+					<bt:Override Locale="fr-fr" Value="Insérer tableau/graphique"/>
+					<bt:Override Locale="nl-nl" Value="Tabel/grafiek invoegen"/>
+					<bt:Override Locale="ru-ru" Value="Вставить таблицу/диаграмму"/>
+					<bt:Override Locale="zh-cn" Value="插入表格/图表"/>
+				</bt:String>
+				<bt:String id="sn.btn.textValues.label" DefaultValue="Text Values"/>
+				<bt:String id="sn.btn.insertTextValue.label" DefaultValue="Insert text values">
+					<bt:Override Locale="de-de" Value="Fließtextzahl einfügen"/>
+					<bt:Override Locale="en-us" Value="Insert text values"/>
+					<bt:Override Locale="es-es" Value="Insertar valores de texto"/>
+					<bt:Override Locale="fr-fr" Value="Insérer des valeurs de texte"/>
+					<bt:Override Locale="nl-nl" Value="Tekstwaarden invoegen"/>
+					<bt:Override Locale="ru-ru" Value="Вставить текстовые значения"/>
+					<bt:Override Locale="zh-cn" Value="插入文本值"/>
+				</bt:String>
+				<bt:String id="sn.btn.documentVariables.label" DefaultValue="Document Variables">
+					<bt:Override Locale="de-de" Value="Dokumentvariablen"/>
+					<bt:Override Locale="en-us" Value="Document Variables"/>
+					<bt:Override Locale="es-es" Value="Variables de documento"/>
+					<bt:Override Locale="fr-fr" Value="Variables de document"/>
+					<bt:Override Locale="nl-nl" Value="Documentvariabelen"/>
+					<bt:Override Locale="ru-ru" Value="Переменные документа"/>
+					<bt:Override Locale="zh-cn" Value="文档变量"/>
+				</bt:String>
+				<bt:String id="sn.btn.markTablesCustom.label" DefaultValue="Non-Disclosure-Management tables">
+					<bt:Override Locale="de-de" Value="Nicht-Disclosure-Management-Tabellen"/>
+					<bt:Override Locale="en-us" Value="Non-Disclosure-Management tables"/>
+					<bt:Override Locale="es-es" Value="Tablas no Disclosure Management"/>
+					<bt:Override Locale="fr-fr" Value="Tables non Disclosure Management"/>
+					<bt:Override Locale="nl-nl" Value="Niet-Disclosure-Management-tabellen"/>
+					<bt:Override Locale="ru-ru" Value="Таблицы, не относящиеся к управлению раскрытием информации"/>
+					<bt:Override Locale="zh-cn" Value="非披露管理表"/>
+				</bt:String>
+				<bt:String id="sn.btn.markTablesSN.label" DefaultValue="Disclosure-Management tables">
+					<bt:Override Locale="de-de" Value="Disclosure-Management-Tabellen"/>
+					<bt:Override Locale="en-us" Value="Disclosure-Management tables"/>
+					<bt:Override Locale="es-es" Value="Tablas Disclosure Management"/>
+					<bt:Override Locale="fr-fr" Value="Tables Disclosure Management"/>
+					<bt:Override Locale="nl-nl" Value="Disclosure-Management-tabellen"/>
+					<bt:Override Locale="ru-ru" Value="Таблицы управления раскрытием информации"/>
+					<bt:Override Locale="zh-cn" Value="披露管理表"/>
+				</bt:String>
+				<bt:String id="sn.btn.markTextFields.label" DefaultValue="Highlight text values">
+					<bt:Override Locale="de-de" Value="Fließtextzahl markieren"/>
+					<bt:Override Locale="en-us" Value="Highlight text values"/>
+					<bt:Override Locale="es-es" Value="Resaltar valores de texto"/>
+					<bt:Override Locale="fr-fr" Value="Surligner les valeurs de texte"/>
+					<bt:Override Locale="nl-nl" Value="Tekstwaarden markeren"/>
+					<bt:Override Locale="ru-ru" Value="Выделить текстовые значения"/>
+					<bt:Override Locale="zh-cn" Value="突出显示文本值"/>
+				</bt:String>
+				<bt:String id="sn.menu.markTables.label" DefaultValue="Highlight tables">
+					<bt:Override Locale="de-de" Value="Tabellen markieren"/>
+					<bt:Override Locale="en-us" Value="Highlight tables"/>
+					<bt:Override Locale="es-es" Value="Resaltar tablas"/>
+					<bt:Override Locale="fr-fr" Value="Surligner les tables"/>
+					<bt:Override Locale="nl-nl" Value="Tabellen markeren"/>
+					<bt:Override Locale="ru-ru" Value="Выделить таблицы"/>
+					<bt:Override Locale="zh-cn" Value="突出显示表格"/>
+				</bt:String>
+				<bt:String id="sn.btn.markArea.label" DefaultValue="Output area / Columns">
+					<bt:Override Locale="de-de" Value="Ausgabe Bereich / Spalten"/>
+					<bt:Override Locale="en-us" Value="Mark Area"/>
+					<bt:Override Locale="es-es" Value="Marcar área"/>
+					<bt:Override Locale="fr-fr" Value="Marquer la zone"/>
+					<bt:Override Locale="nl-nl" Value="Gebied markeren"/>
+					<bt:Override Locale="ru-ru" Value="Пометить область"/>
+					<bt:Override Locale="zh-cn" Value="标记区域"/>
+				</bt:String>
+				<bt:String id="sn.progAssist.label" DefaultValue="Programming Assistant">
+					<bt:Override Locale="de-de" Value="Programmierassistent"/>
+					<bt:Override Locale="en-us" Value="Programming Assistant"/>
+					<bt:Override Locale="es-es" Value="Asistente de programación"/>
+					<bt:Override Locale="fr-fr" Value="Assistant de programmation"/>
+					<bt:Override Locale="nl-nl" Value="Programmeerassistent"/>
+					<bt:Override Locale="ru-ru" Value="Помощник по программированию"/>
+					<bt:Override Locale="zh-cn" Value="编程助手"/>
+				</bt:String>
+				<bt:String id="sn.group.settings.label" DefaultValue="Settings">
+					<bt:Override Locale="de-de" Value="Einstellungen"/>
+					<bt:Override Locale="en-us" Value="Settings"/>
+				</bt:String>
+				<bt:String id="sn.btn.advancedSettings.label" DefaultValue="Properties">
+					<bt:Override Locale="de-de" Value="Eigenschaften"/>
+					<bt:Override Locale="en-us" Value="Properties"/>
+				</bt:String>
+				<bt:String id="sn.btn.help.label" DefaultValue="Help">
+					<bt:Override Locale="de-de" Value="Hilfe"/>
+					<bt:Override Locale="en-us" Value="Help"/>
+					<bt:Override Locale="es-es" Value="Ayuda"/>
+					<bt:Override Locale="fr-fr" Value="Aide"/>
+					<bt:Override Locale="nl-nl" Value="Help"/>
+					<bt:Override Locale="ru-ru" Value="Справка"/>
+					<bt:Override Locale="zh-cn" Value="帮助"/>
+				</bt:String>
+				<bt:String id="sn.group.layout.label" DefaultValue="Layout">
+					<bt:Override Locale="de-de" Value="Layout"/>
+					<bt:Override Locale="en-us" Value="Layout"/>
+				</bt:String>
+				<bt:String id="sn.btn.addAreaHighlights.label" DefaultValue="Add Area Highlights">
+					<bt:Override Locale="de-de" Value="Bereichshervorhebungen hinzufügen"/>
+					<bt:Override Locale="en-us" Value="Add Area Highlights"/>
+				</bt:String>
+				<bt:String id="sn.group.typography.label" DefaultValue="Typography">
+					<bt:Override Locale="de-de" Value="Typografie"/>
+					<bt:Override Locale="en-us" Value="Typography"/>
+				</bt:String>
+			</bt:ShortStrings>
+			<bt:LongStrings>
+				<bt:String id="sn.getStarted.description" DefaultValue="Your Disclosure Management add-in loaded succesfully. Go to the Disclosure Management tab to get started.">
+					<bt:Override Locale="de-de" Value="Ihr Disclosure Management-Menüband wurde erfolgreich geladen. Wechseln Sie zum Reiter &apos;Disclosure Management&apos;, um zu starten."/>
+					<bt:Override Locale="en-us" Value="Your Disclosure Management Ribbon was loaded succesfully. Go to the Disclosure Management tab to get started."/>
+					<bt:Override Locale="es-es" Value="Su complemento de gestión de divulgaciones se cargó correctamente. Vaya a la pestaña de gestión de divulgaciones para comenzar."/>
+					<bt:Override Locale="fr-fr" Value="Votre complément de gestion des divulgations a été chargé avec succès. Allez à l'onglet de gestion des divulgations pour commencer."/>
+					<bt:Override Locale="nl-nl" Value="Uw Disclosure Management-invoegtoepassing is succesvol geladen. Ga naar het Disclosure Management-tabblad om te beginnen."/>
+					<bt:Override Locale="ru-ru" Value="Ваше дополнение для управления раскрытием информации успешно загружено. Перейдите на вкладку управления раскрытием информации, чтобы начать."/>
+					<bt:Override Locale="zh-cn" Value="您的披露管理加载项已成功加载。 转到披露管理选项卡以开始使用。"/>
+				</bt:String>
+				<bt:String id="sn.btn.checkIn.tooltip" DefaultValue="Click to check-in document">
+					<bt:Override Locale="de-de" Value="Checkt das Dokument ein"/>
+					<bt:Override Locale="en-us" Value="Checks in the document"/>
+					<bt:Override Locale="es-es" Value="Registrar el documento"/>
+					<bt:Override Locale="fr-fr" Value="Enregistrer le document"/>
+					<bt:Override Locale="nl-nl" Value="Document inchecken"/>
+					<bt:Override Locale="ru-ru" Value="Регистрация документа"/>
+					<bt:Override Locale="zh-cn" Value="登记文件"/>
+				</bt:String>
+				<bt:String id="sn.btn.update.tooltip" DefaultValue="Click to refresh document">
+					<bt:Override Locale="de-de" Value="Aktualisiert das Dokument"/>
+					<bt:Override Locale="en-us" Value="Refreshes the document"/>
+					<bt:Override Locale="es-es" Value="Actualizar el documento"/>
+					<bt:Override Locale="fr-fr" Value="Actualiser le document"/>
+					<bt:Override Locale="nl-nl" Value="Document bijwerken"/>
+					<bt:Override Locale="ru-ru" Value="Обновить документ"/>
+					<bt:Override Locale="zh-cn" Value="刷新文件"/>
+				</bt:String>
+			<bt:String id="sn.btn.rmCouplerHL.tip" DefaultValue="Removes visual Coupler highlights while preserving typographic corrections">
+				<bt:Override Locale="de-de" Value="Entfernt visuelle Koppelungshervorhebungen, behält jedoch typografische Korrekturen bei"/>
+				<bt:Override Locale="en-us" Value="Removes visual Coupler highlights while preserving typographic corrections"/>
+			</bt:String>
+			<bt:String id="sn.btn.rmDataChangeHL.tip" DefaultValue="Removes Cyan data-change highlights from tables while preserving user-applied highlights">
+				<bt:Override Locale="de-de" Value="Entfernt Cyan-Datenänderungshervorhebungen aus Tabellen, behält jedoch benutzerdefinierte Hervorhebungen bei"/>
+				<bt:Override Locale="en-us" Value="Removes Cyan data-change highlights from tables while preserving user-applied highlights"/>
+			</bt:String>
+				<bt:String id="sn.btn.messages.tooltip" DefaultValue="Click to show incident reports">
+					<bt:Override Locale="de-de" Value="Öffnet den Ereignisbericht"/>
+					<bt:Override Locale="en-us" Value="Opens the event report"/>
+					<bt:Override Locale="es-es" Value="Abrir el informe de incidentes"/>
+					<bt:Override Locale="fr-fr" Value="Ouvrir le rapport d'incident"/>
+					<bt:Override Locale="nl-nl" Value="Incidentrapport openen"/>
+					<bt:Override Locale="ru-ru" Value="Открыть отчет о происшествиях"/>
+					<bt:Override Locale="zh-cn" Value="打开事件报告"/>
+				</bt:String>
+				<bt:String id="sn.btn.insertLayouts.tooltip" DefaultValue="Click to Show a Layouts taskpane">
+					<bt:Override Locale="de-de" Value="Öffnet Fenster zum Einfügen von Layout Actions"/>
+					<bt:Override Locale="en-us" Value="Opens the window to insert Layout Actions"/>
+					<bt:Override Locale="es-es" Value="Abrir la ventana para insertar acciones de diseño"/>
+					<bt:Override Locale="fr-fr" Value="Ouvrir la fenêtre pour insérer des actions de mise en page"/>
+					<bt:Override Locale="nl-nl" Value="Venster openen om lay-outacties in te voegen"/>
+					<bt:Override Locale="ru-ru" Value="Открыть окно для вставки действий макета"/>
+					<bt:Override Locale="zh-cn" Value="打开窗口以插入布局操作"/>
+				</bt:String>
+				<bt:String id="sn.btn.insertTable.tooltip" DefaultValue="Click to Show a Table taskpane">
+					<bt:Override Locale="de-de" Value="Öffnet Fenster zum Einfügen von Tabellen aus MS Excel"/>
+					<bt:Override Locale="en-us" Value="Opens the window to insert tables from MS Excel"/>
+					<bt:Override Locale="es-es" Value="Abrir la ventana para insertar tablas de MS Excel"/>
+					<bt:Override Locale="fr-fr" Value="Ouvrir la fenêtre pour insérer des tableaux de MS Excel"/>
+					<bt:Override Locale="nl-nl" Value="Venster openen om tabellen uit MS Excel in te voegen"/>
+					<bt:Override Locale="ru-ru" Value="Открыть окно для вставки таблиц из MS Excel"/>
+					<bt:Override Locale="zh-cn" Value="打开窗口以插入 MS Excel 表格"/>
+				</bt:String>
+				<bt:String id="sn.btn.insertTextValue.tooltip" DefaultValue="Click to Show a Text Value taskpane">
+					<bt:Override Locale="de-de" Value="Öffnet Fenster zum Einfügen von Fließtextkennzahlen"/>
+					<bt:Override Locale="en-us" Value="Opens the window to insert text values"/>
+					<bt:Override Locale="es-es" Value="Abrir la ventana para insertar valores de texto"/>
+					<bt:Override Locale="fr-fr" Value="Ouvrir la fenêtre pour insérer des valeurs de texte"/>
+					<bt:Override Locale="nl-nl" Value="Venster openen om tekstwaarden in te voegen"/>
+					<bt:Override Locale="ru-ru" Value="Открыть окно для вставки текстовых значений"/>
+					<bt:Override Locale="zh-cn" Value="打开窗口以插入文本值"/>
+				</bt:String>
+				<bt:String id="sn.btn.documentVariables.tooltip" DefaultValue="Opens the Document Variables window">
+					<bt:Override Locale="de-de" Value="Öffnet das Dokumentvariablen-Fenster"/>
+					<bt:Override Locale="en-us" Value="Opens the Document Variables window"/>
+					<bt:Override Locale="es-es" Value="Abre la ventana de Variables de documento"/>
+					<bt:Override Locale="fr-fr" Value="Ouvre la fenêtre Variables de document"/>
+					<bt:Override Locale="nl-nl" Value="Opent het venster Documentvariabelen"/>
+					<bt:Override Locale="ru-ru" Value="Открывает окно Переменные документа"/>
+					<bt:Override Locale="zh-cn" Value="打开文档变量窗口"/>
+				</bt:String>
+				<bt:String id="sn.btn.markTablesCustom.tooltip" DefaultValue="Click to toggle user tables highlights">
+					<bt:Override Locale="de-de" Value="Klicken, um benutzerdefinierte Tabellen zu markieren"/>
+					<bt:Override Locale="en-us" Value="Click to highlight user-defined tables"/>
+					<bt:Override Locale="es-es" Value="Haga clic para resaltar tablas definidas por el usuario"/>
+					<bt:Override Locale="fr-fr" Value="Cliquez pour surligner les tables définies par l'utilisateur"/>
+					<bt:Override Locale="nl-nl" Value="Klik om door de gebruiker gedefinieerde tabellen te markeren"/>
+					<bt:Override Locale="ru-ru" Value="Нажмите, чтобы выделить таблицы, определенные пользователем"/>
+					<bt:Override Locale="zh-cn" Value="单击以突出显示用户定义的表格"/>
+				</bt:String>
+				<bt:String id="sn.btn.markTablesSN.tooltip" DefaultValue="Click to toggle SmartNotes tables highlights">
+					<bt:Override Locale="de-de" Value="Klicken, um Disclosure-Management-Tabellen zu markieren"/>
+					<bt:Override Locale="en-us" Value="Click to highlight Disclosure Management tables"/>
+					<bt:Override Locale="es-es" Value="Haga clic para resaltar las tablas de gestión de divulgaciones"/>
+					<bt:Override Locale="fr-fr" Value="Cliquez pour surligner les tables de gestion des divulgations"/>
+					<bt:Override Locale="nl-nl" Value="Klik om Disclosure Management-tabellen te markeren"/>
+					<bt:Override Locale="ru-ru" Value="Нажмите, чтобы выделить таблицы управления раскрытием информации"/>
+					<bt:Override Locale="zh-cn" Value="单击以突出显示披露管理表"/>
+				</bt:String>
+				<bt:String id="sn.hlDocVarsAdd.tip" DefaultValue="Click to add document variable highlights"/>
+				<bt:String id="sn.hlDocVarsRm.tip" DefaultValue="Click to remove document variable highlights"/>
+				<bt:String id="sn.hlTxtValsAdd.tip" DefaultValue="Click to add text value highlights"/>
+				<bt:String id="sn.hlTxtValsRm.tip" DefaultValue="Click to remove text value highlights"/>
+				<bt:String id="sn.btn.markTextFields.tooltip" DefaultValue="Click to toggle text fields highlights">
+					<bt:Override Locale="de-de" Value="Klicken, um Textfelder zu markieren"/>
+					<bt:Override Locale="en-us" Value="Click to highlight text fields"/>
+					<bt:Override Locale="es-es" Value="Haga clic para resaltar campos de texto"/>
+					<bt:Override Locale="fr-fr" Value="Cliquez pour surligner les champs de texte"/>
+					<bt:Override Locale="nl-nl" Value="Klik om tekstvelden te markeren"/>
+					<bt:Override Locale="ru-ru" Value="Нажмите, чтобы выделить текстовые поля"/>
+					<bt:Override Locale="zh-cn" Value="单击以突出显示文本字段"/>
+				</bt:String>
+				<bt:String id="sn.menu.markTables.tooltip" DefaultValue="Click to toggle tables highlights">
+					<bt:Override Locale="de-de" Value="Klicken, um Tabellen zu markieren"/>
+					<bt:Override Locale="en-us" Value="Click to highlight tables"/>
+					<bt:Override Locale="es-es" Value="Haga clic para resaltar tablas"/>
+					<bt:Override Locale="fr-fr" Value="Cliquez pour surligner les tables"/>
+					<bt:Override Locale="nl-nl" Value="Klik om tabellen te markeren"/>
+					<bt:Override Locale="ru-ru" Value="Нажмите, чтобы выделить таблицы"/>
+					<bt:Override Locale="zh-cn" Value="单击以突出显示表格"/>
+				</bt:String>
+				<bt:String id="sn.btn.markArea.tooltip" DefaultValue="Click to mark an area">
+					<bt:Override Locale="de-de" Value="Klicken, um einen Bereich zu markieren"/>
+					<bt:Override Locale="en-us" Value="Click to mark an area"/>
+					<bt:Override Locale="es-es" Value="Haga clic para marcar un área"/>
+					<bt:Override Locale="fr-fr" Value="Cliquez pour marquer une zone"/>
+					<bt:Override Locale="nl-nl" Value="Klik om een gebied te markeren"/>
+					<bt:Override Locale="ru-ru" Value="Нажмите, чтобы пометить область"/>
+					<bt:Override Locale="zh-cn" Value="单击以标记区域"/>
+				</bt:String>
+				<bt:String id="sn.btn.progAssistant.tooltip" DefaultValue="Click to open Programming Assistant">
+					<bt:Override Locale="de-de" Value="Klicken, um den Programmierassistenten zu öffnen"/>
+					<bt:Override Locale="en-us" Value="Click to open Programming Assistant"/>
+					<bt:Override Locale="es-es" Value="Haga clic para abrir el Asistente de programación"/>
+					<bt:Override Locale="fr-fr" Value="Cliquez pour ouvrir l'Assistant de programmation"/>
+					<bt:Override Locale="nl-nl" Value="Klik om de Programmeerassistent te openen"/>
+					<bt:Override Locale="ru-ru" Value="Нажмите, чтобы открыть Помощник по программированию"/>
+					<bt:Override Locale="zh-cn" Value="单击以打开编程助手"/>
+				</bt:String>
+				<bt:String id="sn.btn.advancedSettings.tooltip" DefaultValue="Open properties for the selected Excel snippet">
+					<bt:Override Locale="de-de" Value="Öffnet Eigenschaften für den ausgewählten Excel-Ausschnitt"/>
+					<bt:Override Locale="en-us" Value="Open properties for the selected Excel snippet"/>
+				</bt:String>
+				<bt:String id="sn.btn.publish.tooltip" DefaultValue="Publish">
+					<bt:Override Locale="de-de" Value="Veröffentlichen"/>
+					<bt:Override Locale="en-us" Value="Publish"/>
+					<bt:Override Locale="es-es" Value="Publicar"/>
+					<bt:Override Locale="fr-fr" Value="Publier"/>
+					<bt:Override Locale="nl-nl" Value="Publiceren"/>
+					<bt:Override Locale="ru-ru" Value="Опубликовать"/>
+					<bt:Override Locale="zh-cn" Value="发布"/>
+				</bt:String>
+				<bt:String id="sn.btn.help.tooltip" DefaultValue="Show help">
+					<bt:Override Locale="de-de" Value="Hilfe anzeigen"/>
+					<bt:Override Locale="en-us" Value="Show help"/>
+					<bt:Override Locale="es-es" Value="Mostrar ayuda"/>
+					<bt:Override Locale="fr-fr" Value="Afficher l'aide"/>
+					<bt:Override Locale="nl-nl" Value="Help weergeven"/>
+					<bt:Override Locale="ru-ru" Value="Показать справку"/>
+					<bt:Override Locale="zh-cn" Value="显示帮助"/>
+				</bt:String>
+				<bt:String id="sn.btn.addAreaHighlights.tooltip" DefaultValue="Opens the panel to add area highlights for Layout Robot processing">
+					<bt:Override Locale="de-de" Value="Öffnet das Panel zum Hinzufügen von Bereichshervorhebungen für die Layout-Robot-Verarbeitung"/>
+					<bt:Override Locale="en-us" Value="Opens the panel to add area highlights for Layout Robot processing"/>
+				</bt:String>
+				<bt:String id="sn.btn.reduce.tooltip" DefaultValue="Reduce spacing of characters">
+					<bt:Override Locale="de-de" Value="Laufweite von Zeichen verringern"/>
+					<bt:Override Locale="en-us" Value="Reduce spacing of characters"/>
+				</bt:String>
+				<bt:String id="sn.btn.expand.tooltip" DefaultValue="Expand spacing of characters">
+					<bt:Override Locale="de-de" Value="Laufweite von Zeichen erweitern"/>
+					<bt:Override Locale="en-us" Value="Expand spacing of characters"/>
+				</bt:String>
+				<bt:String id="sn.btn.reset.tooltip" DefaultValue="Reset spacing of characters">
+					<bt:Override Locale="de-de" Value="Laufweite von Zeichen zurücksetzen"/>
+					<bt:Override Locale="en-us" Value="Reset spacing of characters"/>
+				</bt:String>
+				<bt:String id="sn.btn.expandWordSpacing.tooltip" DefaultValue="Increase spacing between words by 0.05pt (spaces only)">
+					<bt:Override Locale="de-de" Value="Wortabstand um 0.05pt erhöhen (nur Leerzeichen)"/>
+					<bt:Override Locale="en-us" Value="Increase spacing between words by 0.05pt (spaces only)"/>
+				</bt:String>
+				<bt:String id="sn.btn.reduceWordSpacing.tooltip" DefaultValue="Decrease spacing between words by 0.05pt (spaces only)">
+					<bt:Override Locale="de-de" Value="Wortabstand um 0.05pt verringern (nur Leerzeichen)"/>
+					<bt:Override Locale="en-us" Value="Decrease spacing between words by 0.05pt (spaces only)"/>
+				</bt:String>
+			</bt:LongStrings>
+		</Resources>
+	</VersionOverrides>
+</OfficeApp>
